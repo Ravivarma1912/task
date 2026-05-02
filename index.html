@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollabHub - Team Coordination Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>CollabHub</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-kanban"></i> Workflows</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-comments"></i> Communication</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="team-section">
+                <h3>Your Team</h3>
+                <div class="team-members">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Team Member 1">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Team Member 2">
+                    <img src="https://i.pravatar.cc/150?img=13" alt="Team Member 3">
+                    <div class="add-member"><i class="fa-solid fa-plus"></i></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tasks, messages, files...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> New Task</button>
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="greeting">
+                    <h1>Welcome back, Alex! 👋</h1>
+                    <p>Here's what's happening with your team today.</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-icon" style="background: rgba(99, 102, 241, 0.2); color: #818cf8;"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Tasks</h3>
+                            <p>42</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;"><i class="fa-solid fa-spinner"></i></div>
+                        <div class="stat-info">
+                            <h3>In Progress</h3>
+                            <p>12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #34d399;"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <h3>Completed</h3>
+                            <p>28</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon" style="background: rgba(236, 72, 153, 0.2); color: #f472b6;"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <h3>Productivity</h3>
+                            <p>+15%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Area: Kanban + Chat -->
+                <div class="main-grid">
+                    <!-- Workflow Kanban -->
+                    <div class="workflow-section glass">
+                        <div class="section-header">
+                            <h2>Active Workflows</h2>
+                            <button class="btn-icon"><i class="fa-solid fa-ellipsis"></i></button>
+                        </div>
+                        <div class="kanban-board">
+                            <!-- To Do Column -->
+                            <div class="kanban-column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <h3>To Do <span class="count">2</span></h3>
+                                <div class="task-card" draggable="true" ondragstart="drag(event)" id="task1">
+                                    <div class="task-tags">
+                                        <span class="tag design">Design</span>
+                                    </div>
+                                    <h4>Homepage UI Revamp</h4>
+                                    <p>Update the main landing page with the new brand guidelines.</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignees">
+                                            <img src="https://i.pravatar.cc/150?img=11" alt="Assignee">
+                                        </div>
+                                        <div class="task-meta"><i class="fa-regular fa-clock"></i> Oct 24</div>
+                                    </div>
+                                </div>
+                                <div class="task-card" draggable="true" ondragstart="drag(event)" id="task2">
+                                    <div class="task-tags">
+                                        <span class="tag dev">Development</span>
+                                    </div>
+                                    <h4>API Integration</h4>
+                                    <p>Connect the frontend auth flow with the new backend API.</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignees">
+                                            <img src="https://i.pravatar.cc/150?img=12" alt="Assignee">
+                                            <img src="https://i.pravatar.cc/150?img=13" alt="Assignee">
+                                        </div>
+                                        <div class="task-meta"><i class="fa-regular fa-clock"></i> Oct 26</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- In Progress Column -->
+                            <div class="kanban-column" id="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <h3>In Progress <span class="count">1</span></h3>
+                                <div class="task-card" draggable="true" ondragstart="drag(event)" id="task3">
+                                    <div class="task-tags">
+                                        <span class="tag marketing">Marketing</span>
+                                    </div>
+                                    <h4>Q4 Campaign Assets</h4>
+                                    <p>Design banners and social media posts for the holiday campaign.</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignees">
+                                            <img src="https://i.pravatar.cc/150?img=8" alt="Assignee">
+                                        </div>
+                                        <div class="task-meta"><i class="fa-regular fa-clock"></i> Tomorrow</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Done Column -->
+                            <div class="kanban-column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <h3>Done <span class="count">1</span></h3>
+                                <div class="task-card completed" draggable="true" ondragstart="drag(event)" id="task4">
+                                    <div class="task-tags">
+                                        <span class="tag dev">Development</span>
+                                    </div>
+                                    <h4>Database Migration</h4>
+                                    <p>Migrate user data to the new cluster.</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignees">
+                                            <img src="https://i.pravatar.cc/150?img=13" alt="Assignee">
+                                        </div>
+                                        <div class="task-meta"><i class="fa-solid fa-check"></i> Done</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Communication Feed -->
+                    <div class="communication-section glass">
+                        <div class="section-header">
+                            <h2>Team Chat</h2>
+                            <div class="chat-status">
+                                <span class="status-dot online"></span> 3 Online
+                            </div>
+                        </div>
+                        <div class="chat-feed">
+                            <div class="chat-message">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Sarah" class="chat-avatar">
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="sender-name">Sarah Jenkins</span>
+                                        <span class="message-time">10:30 AM</span>
+                                    </div>
+                                    <p>I've just uploaded the new design assets for the homepage revamp. Can someone review them?</p>
+                                </div>
+                            </div>
+                            <div class="chat-message">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Mike" class="chat-avatar">
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="sender-name">Mike Ross</span>
+                                        <span class="message-time">10:35 AM</span>
+                                    </div>
+                                    <p>Looking at them now. The color contrast looks much better! 🚀</p>
+                                </div>
+                            </div>
+                            <div class="chat-message me">
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="sender-name">You</span>
+                                        <span class="message-time">10:40 AM</span>
+                                    </div>
+                                    <p>Great work team! I'll move the task to 'In Progress' once the review is done.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" placeholder="Type a message...">
+                            <button class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
